@@ -1,0 +1,148 @@
+
+
+  █ THRESHOLDS 
+
+    available_products
+    ✓ 'value>0' value=5000
+
+    checkout_duration
+    ✓ 'p(95)<2000' p(95)=70.5ms
+
+    http_req_duration{scenario:closed_model}
+    ✓ 'avg<400' avg=27.11ms
+    ✓ 'p(95)<2000' p(95)=68.25ms
+
+    http_req_duration{scenario:open_model}
+    ✓ 'avg<400' avg=26.92ms
+    ✓ 'p(95)<2000' p(95)=53.82ms
+
+    http_req_duration{scenario:stress_orders_create,endpoint:POST /orders}
+    ✓ 'avg<400' avg=51.76ms
+
+    http_req_duration{scenario:stress_orders_list,endpoint:GET /orders}
+    ✓ 'avg<400' avg=51.37ms
+
+    http_req_duration{scenario:stress_products,endpoint:GET /products}
+    ✗ 'avg<400' avg=767.64ms
+
+    http_req_duration{scenario:stress_search,endpoint:GET /search/products}
+    ✗ 'avg<400' avg=1.9s
+
+    http_req_failed{scenario:closed_model}
+    ✗ 'rate<0.01' rate=12.17%
+
+    http_req_failed{scenario:open_model}
+    ✓ 'rate<0.01' rate=0.00%
+
+    http_req_failed{scenario:stress_orders_create,endpoint:POST /orders}
+    ✗ 'rate<0.01' rate=90.02%
+
+    http_req_failed{scenario:stress_orders_list,endpoint:GET /orders}
+    ✗ 'rate<0.01' rate=27.31%
+
+    http_req_failed{scenario:stress_products,endpoint:GET /products}
+    ✓ 'rate<0.01' rate=0.00%
+
+    http_req_failed{scenario:stress_search,endpoint:GET /search/products}
+    ✓ 'rate<0.01' rate=0.00%
+
+    order_success_rate
+    ✗ 'rate>0.90' rate=13.19%
+
+    orders_created
+    ✓ 'count>0' count=26
+
+    products_consulted
+    ✓ 'count>0' count=518
+
+    purchase_flow_duration
+    ✓ 'p(95)<2000' p(95)=220ms
+
+    server_errors{scenario:stress_orders_create,endpoint:POST /orders}
+    ✗ 'count==0' count=406
+
+    server_errors{scenario:stress_orders_list,endpoint:GET /orders}
+    ✗ 'count==0' count=328
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 10399  47.933784/s
+    checks_succeeded...: 69.35% 7212 out of 10399
+    checks_failed......: 30.64% 3187 out of 10399
+
+    ✓ setup: autenticação administrativa HTTP 200
+    ✓ setup: JWT autoriza rota protegida
+    ✓ setup: produtos disponíveis HTTP 200
+    ✓ setup: cadastro de usuário de estresse: HTTP 201
+    ✓ setup: login de usuário de estresse: HTTP 200
+    ✓ Cadastro de usuário: HTTP 201
+    ✓ Login do usuário: HTTP 200
+    ✓ Listagem para compra: HTTP 200
+    ✓ produto da listagem também foi carregado no setup
+    ✓ Consulta de estoque: HTTP 200
+    ✓ Adição ao carrinho: HTTP 201
+    ✓ Consulta ao carrinho: HTTP 200
+    ✗ Criação de pedido: HTTP 201
+      ↳  13% — ✓ 26 / ✗ 171
+    ✓ Consulta do pedido: HTTP 200
+    ✓ Listagem de produtos: HTTP 200
+    ✓ Listagem de produtos: lista de itens presente
+    ✓ Consulta de produto: HTTP 200
+    ✓ Busca com filtro: HTTP 200
+    ✓ GET /products: HTTP 200
+    ✗ GET /products: duração <= 400 ms
+      ↳  4% — ✓ 60 / ✗ 1141
+    ✓ GET /search/products: HTTP 200
+    ✗ GET /search/products: duração <= 400 ms
+      ↳  4% — ✓ 60 / ✗ 1141
+    ✗ GET /orders: HTTP 200
+      ↳  72% — ✓ 873 / ✗ 328
+    ✓ GET /orders: duração <= 400 ms
+    ✓ preparo do pedido: carrinho com 1 item (HTTP 201)
+    ✗ POST /orders: HTTP 201
+      ↳  9% — ✓ 45 / ✗ 406
+    ✓ POST /orders: duração <= 400 ms
+
+    CUSTOM
+    available_products...........................................: 5000   min=5000        max=5000
+    checkout_duration............................................: avg=56.46ms  min=52ms     med=54ms     max=80ms     p(90)=62ms     p(95)=70.5ms  
+    order_success_rate...........................................: 13.19% 26 out of 197
+    orders_created...............................................: 26     0.119846/s
+    products_consulted...........................................: 518    2.387701/s
+    purchase_flow_duration.......................................: avg=178.42ms min=149ms    med=169ms    max=303ms    p(90)=206.5ms  p(95)=220ms   
+    server_errors................................................: 905    4.171562/s
+      { scenario:stress_orders_create,endpoint:POST /orders }....: 406    1.871441/s
+      { scenario:stress_orders_list,endpoint:GET /orders }.......: 328    1.511903/s
+
+    HTTP
+    http_req_duration............................................: avg=508.4ms  min=389.18µs med=51.63ms  max=2.01s    p(90)=2s       p(95)=2s      
+      { expected_response:true }.................................: avg=581.33ms min=389.18µs med=51.68ms  max=2.01s    p(90)=2s       p(95)=2s      
+      { scenario:closed_model }..................................: avg=27.11ms  min=493.83µs med=22.58ms  max=218.09ms p(90)=54.41ms  p(95)=68.25ms 
+      { scenario:open_model }....................................: avg=26.92ms  min=389.18µs med=29.23ms  max=56.32ms  p(90)=53.28ms  p(95)=53.82ms 
+      { scenario:stress_orders_create,endpoint:POST /orders }....: avg=51.76ms  min=50.21ms  med=51.58ms  max=62.49ms  p(90)=52.42ms  p(95)=53.34ms 
+      { scenario:stress_orders_list,endpoint:GET /orders }.......: avg=51.37ms  min=50.07ms  med=51.22ms  max=64.99ms  p(90)=52ms     p(95)=52.3ms  
+      { scenario:stress_products,endpoint:GET /products }........: avg=767.64ms min=49.9ms   med=801.16ms max=813.97ms p(90)=801.98ms p(95)=802.42ms
+      { scenario:stress_search,endpoint:GET /search/products }...: avg=1.9s     min=50.98ms  med=2s       max=2.01s    p(90)=2s       p(95)=2s      
+    http_req_failed..............................................: 13.77% 905 out of 6568
+      { scenario:closed_model }..................................: 12.17% 171 out of 1405
+      { scenario:open_model }....................................: 0.00%  0 out of 124
+      { scenario:stress_orders_create,endpoint:POST /orders }....: 90.02% 406 out of 451
+      { scenario:stress_orders_list,endpoint:GET /orders }.......: 27.31% 328 out of 1201
+      { scenario:stress_products,endpoint:GET /products }........: 0.00%  0 out of 1201
+      { scenario:stress_search,endpoint:GET /search/products }...: 0.00%  0 out of 1201
+    http_reqs....................................................: 6568   30.274939/s
+
+    EXECUTION
+    iteration_duration...........................................: avg=833.23ms min=50.32ms  med=801.25ms max=2.01s    p(90)=2s       p(95)=2s      
+    iterations...................................................: 4282   19.737712/s
+    vus..........................................................: 2      min=0           max=161 
+    vus_max......................................................: 340    min=340         max=340 
+
+    NETWORK
+    data_received................................................: 32 MB  146 kB/s
+    data_sent....................................................: 1.3 MB 5.8 kB/s
+
+
+
+time="2026-12-13T17:29:43Z" level=error msg="thresholds on metrics 'http_req_duration{scenario:stress_products,endpoint:GET /products}, http_req_duration{scenario:stress_search,endpoint:GET /search/products}, http_req_failed{scenario:closed_model}, http_req_failed{scenario:stress_orders_create,endpoint:POST /orders}, http_req_failed{scenario:stress_orders_list,endpoint:GET /orders}, order_success_rate, server_errors{scenario:stress_orders_create,endpoint:POST /orders}, server_errors{scenario:stress_orders_list,endpoint:GET /orders}' have been crossed"

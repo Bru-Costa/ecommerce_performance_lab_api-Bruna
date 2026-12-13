@@ -1,0 +1,12 @@
+{
+  "name": "ecommerce-performance-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Testes de performance da E-commerce Performance Lab API com k6",
+  "scripts": {
+    "test": "k6 run main.js",
+    "test:load": "k6 run -e SCENARIO=load main.js",
+    "test:stress": "k6 run -e SCENARIO=stress main.js",
+    "test:dashboard": "k6 run --out web-dashboard=export=../results/dashboard.html main.js"
+  }
+}

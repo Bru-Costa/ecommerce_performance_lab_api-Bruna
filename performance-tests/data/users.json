@@ -1,0 +1,7 @@
+[
+  { "namePrefix": "Et Bilu", "usernamePrefix": "etbilu", "emailDomain": "email.com" },
+  { "namePrefix": "Maria Silva", "usernamePrefix": "mariasilva", "emailDomain": "loja.test" },
+  { "namePrefix": "Joao Santos", "usernamePrefix": "joaosantos", "emailDomain": "cliente.test" },
+  { "namePrefix": "Ana Costa", "usernamePrefix": "anacosta", "emailDomain": "email.com" },
+  { "namePrefix": "Pedro Lima", "usernamePrefix": "pedrolima", "emailDomain": "mail.test" }
+]
